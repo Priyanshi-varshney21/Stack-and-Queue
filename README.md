@@ -41,4 +41,32 @@ def isValid(self, str: str) -> bool:
                 if str[i]=="]" and top!='[':
                     return False
         return len(stack)==0
+
+#INFIX TO POSTFIX
+def infixToPostfix(self, s: str) -> str:
+        stack=[]
+        ans=""
+        priority={
+            '+':1,'-':1,'*':2,'/':2,'^':3
+             }
+        for ch in s:
+            if ch.isalnum():
+                ans+=ch
             
+            elif ch=='(':
+                stack.append(ch)
+            
+            elif ch==')':
+                while stack and stack[-1]=='(':
+                    ans+=stack.pop()
+                stcak.pop()
+            else:
+                while(stack and stack[-1]!='(' and
+                    (priority[stack[-1]]>priority[ch]or
+                    priority[stack[-1]]==priority[ch]and ch!='^'))
+                ans+=stack.pop()
+            stack.append(ch)
+
+            while stack:
+                ans+=stack.pop()
+        return ans
