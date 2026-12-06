@@ -70,3 +70,49 @@ def infixToPostfix(self, s: str) -> str:
             while stack:
                 ans+=stack.pop()
         return ans
+
+# INFIX TO PREFIX
+def infix_to_prefix(self, infix: str) -> str:
+        #Reverse the s:
+        s=s[::-1]
+        new_s=""
+        for ch in s:
+            if ch=="(":
+                new_s+=")"
+            elif ch==")":
+                new_s+="("
+            else:
+                new_s+=ch
+        #POSTFIX
+        stack=[]
+        ans=""
+
+        def priority(ch):
+            if ch=="^":
+                return 3
+            elif ch=="*" or ch=="/":
+                return 2
+            elif ch=="+" or ch=="-":
+                return 1
+            else:
+                return 0
+            
+        for ch in new_s:
+            if ch.isalnum():
+                ans+=ch
+            elif ch=='(':
+                stack.append(ch)
+            elif ch==')':
+                while stack and stack[-1] != '(':
+                    ans += stack.pop()
+                stack.pop()
+            else:
+                while stack and stack[-1]!='(':
+                    priority(stack[-1])>priority(ch) or 
+                    priority(stack[-1]) == priority(ch) and ch=="^")):
+                    ans+=stack.pop()
+                stack.append(ch)
+        while stack:
+            ans+=ans.pop()
+
+        return s[::-1]
