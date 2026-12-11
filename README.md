@@ -86,7 +86,6 @@ def infix_to_prefix(self, infix: str) -> str:
         #POSTFIX
         stack=[]
         ans=""
-
         def priority(ch):
             if ch=="^":
                 return 3
@@ -96,7 +95,6 @@ def infix_to_prefix(self, infix: str) -> str:
                 return 1
             else:
                 return 0
-            
         for ch in new_s:
             if ch.isalnum():
                 ans+=ch
@@ -114,5 +112,5 @@ def infix_to_prefix(self, infix: str) -> str:
                 stack.append(ch)
         while stack:
             ans+=ans.pop()
-
         return s[::-1]
+
