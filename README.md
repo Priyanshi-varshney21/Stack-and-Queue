@@ -114,3 +114,25 @@ def infix_to_prefix(self, infix: str) -> str:
             ans+=ans.pop()
         return s[::-1]
 
+# PREFIX TO INFIX
+def prefix_to_infix(prefix):
+    stack = []
+
+    for ch in reversed(prefix):
+        if ch.isalnum():
+            stack.append(ch)
+        else:
+            op1 = stack.pop()
+            op2 = stack.pop()
+
+            exp = "(" + op1 + ch + op2 + ")"
+            stack.append(exp)
+
+    return stack[-1]
+
+
+prefix = "*+AB-CD"
+
+print("Prefix Expression:", prefix)
+print("Infix Expression:", prefix_to_infix(prefix))
+
