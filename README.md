@@ -134,53 +134,32 @@ def prefix_to_infix(prefix):
 def infix_to_prefix(infix):
     stack = []
     result = []
-
     # Reverse the infix expression
     infix = infix[::-1]
-
     # Swap brackets
     infix = infix.replace('(', '#')
     infix = infix.replace(')', '(')
     infix = infix.replace('#', ')')
-
     precedence = {'+': 1, '-': 1,
                   '*': 2, '/': 2,
                   '^': 3}
-
     for ch in infix:
-
         if ch.isalnum():
             result.append(ch)
-
         elif ch == '(':
             stack.append(ch)
-
         elif ch == ')':
             while stack and stack[-1] != '(':
                 result.append(stack.pop())
             stack.pop()
-
         else:
             while (stack and stack[-1] != '(' and
                    precedence.get(stack[-1], 0) > precedence.get(ch, 0)):
                 result.append(stack.pop())
-
             stack.append(ch)
-
     while stack:
         result.append(stack.pop())
-
     # Reverse result to get prefix
     return ''.join(result[::-1])
 
-
-infix = "A+B*C"
-print("Infix:", infix)
-print("Prefix:", infix_to_prefix(infix))
-
-
-prefix = "*+AB-CD"
-
-print("Prefix Expression:", prefix)
-print("Infix Expression:", prefix_to_infix(prefix))
 
