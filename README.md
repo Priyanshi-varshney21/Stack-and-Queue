@@ -162,4 +162,21 @@ def infix_to_prefix(infix):
     # Reverse result to get prefix
     return ''.join(result[::-1])
 
+# DAILY TEMPERATURE 
+class Solution:
+    def dailyTemperatures(self, temperatures):
 
+        n = len(temperatures)
+
+        ans = [0] * n
+
+        for i in range(n):
+
+            for j in range(i + 1, n):
+
+                if temperatures[j] > temperatures[i]:
+
+                    ans[i] = j - i
+                    break
+
+        return ans
