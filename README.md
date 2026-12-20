@@ -184,7 +184,7 @@ class Solution:
 # NEXT GREATER ELEMENT 
 def nextLargerElement(self, arr):
         stack=[]
-        ans=[-1]*len(arr)
+        ans=[-1]*len(arr)   # TO STORE THE ANS
         for i in range(len(arr)-1,-1,-1):
             while stack and stack[-1]<=arr[i]:
                 stack.pop()
