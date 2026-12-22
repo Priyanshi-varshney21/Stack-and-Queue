@@ -181,7 +181,7 @@ class Solution:
 
         return ans
 
-# NEXT GREATER ELEMENT 
+# NEXT GREATER ELEMENT I
 def nextLargerElement(self, arr):
         stack=[]
         ans=[-1]*len(arr)   # TO STORE THE ANS
@@ -191,4 +191,18 @@ def nextLargerElement(self, arr):
             if stack:
                 ans[i]=stack[-1]
             stack.append(arr[i])
+        return ans
+
+# NEXT GREATER ELEMENT II
+def nextGreaterElements(self, arr):
+        ans=[-1]*len(arr)
+        stack=[]
+        n=len(arr)
+        for i in range(2*n-1,-1,-1):
+            while stack and stack[-1]<=arr[i%n]:
+                stack.pop()
+            if i<n:
+                if stack:
+                    ans[i]=stack[-1]
+            stack.append(arr[i%n])
         return ans
