@@ -206,3 +206,22 @@ def nextGreaterElements(self, arr):
                     ans[i]=stack[-1]
             stack.append(arr[i%n])
         return ans
+
+# ASTEROID COLLISION
+def asteroidCollision(self, arr):
+        stack=[]
+        for i in range(len(arr)):
+            if arr[i]>0:
+                stack.append(arr[i])
+
+            else:
+                while stack and stack[-1]>0 and stack[-1]<abs(arr[i]):
+                    stack.pop()
+
+                if len(stack)!=0 and stack[-1]==abs(arr[i]):
+                    stack.pop()
+                elif len(stack) ==0 or stack[-1]<0:
+                    stack.append(arr[i])
+        return stack
+
+
