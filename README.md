@@ -224,4 +224,40 @@ def asteroidCollision(self, arr):
                     stack.append(arr[i])
         return stack
 
+# SUM OF SUBARRARY MINIMUM
+def sumSubarrayMins(self, arr):
+        n=len(arr)
+        MOD=10**9 + 7
+        nsl=[-1]*n
+        nsr=[n]*n
+        #nsl
+        stack=[]
+        for i in range(n):
+            while stack and arr[stack[-1]]>=arr[i]:
+                stack.pop()
+            if stack:
+                nsl[i]=stack[-1]
+            stack.append(i)
+        
+        #nsr
+        stack=[]
+        for i in range(n-1,-1,-1):
+            while stack and arr[stack[-1]]>arr[i]:
+                stack.pop()
+            if stack:
+                nsr[i]=stack[-1]
+
+            stack.append(i)
+
+        # ANS
+        ans=0
+        for i in range(n):
+            left=i-nsl[i]
+            right=nsr[i]-i
+            ans+=arr[i]*left*right
+        return ans%MOD
+            
+
+            
+        
 
