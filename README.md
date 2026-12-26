@@ -269,6 +269,72 @@ def nextSmallerElements(self, arr):
                 ans[i]=stack[-1]
             stack.append(arr[i])
         return ans
-            
+
+class Solution:
+    def subArrayRanges(self, nums):
+        n = len(nums)
+
+        pse = [-1] * n
+        nse = [n] * n
+        pge = [-1] * n
+        nge = [n] * n
+
+        stack = []
+
+        # Previous smaller element
+        for i in range(n):
+            while stack and nums[stack[-1]] >= nums[i]:
+                stack.pop()
+
+            if stack:
+                pse[i] = stack[-1]
+
+            stack.append(i)
+
+        stack = []
+
+        # Next smaller or equal element
+        for i in range(n - 1, -1, -1):
+            while stack and nums[stack[-1]] > nums[i]:
+                stack.pop()
+
+            if stack:
+                nse[i] = stack[-1]
+
+            stack.append(i)
+
+        stack = []
+
+        # Previous greater element
+        for i in range(n):
+            while stack and nums[stack[-1]] <= nums[i]:
+                stack.pop()
+
+            if stack:
+                pge[i] = stack[-1]
+
+            stack.append(i)
+
+        stack = []
+
+        # Next greater or equal element
+        for i in range(n - 1, -1, -1):
+            while stack and nums[stack[-1]] < nums[i]:
+                stack.pop()
+
+            if stack:
+                nge[i] = stack[-1]
+
+            stack.append(i)
+
+        minimum = 0
+        maximum = 0
+
+        for i in range(n):
+            minimum += nums[i] * (i - pse[i]) * (nse[i] - i)
+
+            maximum += nums[i] * (i - pge[i]) * (nge[i] - i)
+
+        return maximum - minimum
         
 
